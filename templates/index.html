@@ -69,7 +69,6 @@ https://templatemo.com/tm-589-lugx-gaming
             <ul class="nav">
               <li><a href="{% url 'home' %}" class="active">Home</a></li>
               <li><a href="{% url 'shop' %}">Our Shop</a></li>
-              <li><a href="{% url 'product' %}">Product Details</a></li>
               <li><a href="{% url 'contact' %}">Contact Us</a></li>
               {% if user.is_authenticated %}
               <li><a href="{% url 'logout' %}">logout</a></li>
@@ -183,7 +182,7 @@ https://templatemo.com/tm-589-lugx-gaming
         <div class="col-lg-3 col-md-6">
           <div class="item">
             <div class="thumb">
-              <a href="product-details.html">
+              <a href="{% url 'product' product.id %}">
                 <img src="{{ product.image.url }}" alt="" class="img-fluid fixed-img">
               </a>
               <span class="price"><em>${{ product.price }}</em>${{ product.discount }}</span>
@@ -191,7 +190,7 @@ https://templatemo.com/tm-589-lugx-gaming
             <div class="down-content">
               <span class="category">{{ product.category }}</span>
               <h4>{{ product.name }}</h4>
-              <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
+              <a href="{% url 'product' product.id %}"><i class="fa fa-shopping-bag"></i></a>
             </div>
           </div>
         </div>
@@ -220,12 +219,12 @@ https://templatemo.com/tm-589-lugx-gaming
         <div class="col-lg-2 col-md-6 col-sm-6">
           <div class="item">
             <div class="thumb">
-              <a href="product-details.html"><img src="{{ trend.image.url }}" alt=""></a>
+              <a href="{% url 'product' trend.id %}"><img src="{{ trend.image.url }}" alt=""></a>
             </div>
             <div class="down-content">
               <span class="category">{{ trend.category }}</span>
               <h4>{{ trend.name }}</h4>
-              <a href="product-details.html">Explore</a>
+              <a href="{% url 'product' trend.id %}">Explore</a>
             </div>
           </div>
         </div>
@@ -249,7 +248,7 @@ https://templatemo.com/tm-589-lugx-gaming
             <div class="item">
               <h4>{{ tops.category }}</h4>
               <div class="thumb">
-                <a href="product-details.html"><img src="{{ tops.image.url  }}" alt=""></a>
+                <a href="{% url 'product' tops.id %}"><img src="{{ tops.image.url  }}" alt=""></a>
               </div>
             </div>
           </div>
